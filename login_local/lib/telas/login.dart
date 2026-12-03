@@ -1,5 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:login_local/telas/principal.dart';
 
 class TelaLogin extends StatefulWidget {
   const TelaLogin({super.key});
@@ -86,15 +88,70 @@ class _TelaLoginState extends State<TelaLogin> {
               const SizedBox(height: 20),
 
               ElevatedButton(
-                onPressed: () {
-                  String email = emailController.text;
+                onPressed: () async {
+                  String email = emailController.text.trim();
                   String senha = senhaController.text;
 
                   String resultado = validarLogin(email, senha);
 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(resultado)),
-                  );
+                  if (resultado != 'Login realizado!') {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(resultado)),
+                    );
+                    return;
+                  }
+
+                  try {
+                    await FirebaseAuth.instance.signInWithEmailAndPassword(
+                      email: email,
+                      password: senha,
+                    );
+
+                    if (!mounted) return;
+
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const TelaPrincipal(),
+                      ),
+                    );
+
+                  } on FirebaseAuthException catch (e) {
+                    String mensagem = '';
+
+                    switch (e.code) {
+                      case 'user-not-found':
+                        mensagem = 'Nenhuma conta encontrada com esse e-mail!';
+                        break;
+                      case 'wrong-password':
+                        mensagem = 'Senha incorreta!';
+                        break;
+                      case 'invalid-credential':
+                        mensagem = 'E-mail ou senha incorretos!';
+                        break;
+                      case 'invalid-email':
+                        mensagem = 'E-mail inválido!';
+                        break;
+                      case 'too-many-requests':
+                        mensagem = 'Muitas tentativas. Tente novamente mais tarde!';
+                        break;
+                      default:
+                        mensagem = 'Erro ao realizar login: ${e.message}';
+                    }
+
+                    if (!mounted) return;
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(mensagem)),
+                    );
+
+                  } catch (e) {
+                    if (!mounted) return;
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Erro inesperado: $e')),
+                    );
+                  }
                 },
                 child: const Text('Fazer Login'),
               ),
