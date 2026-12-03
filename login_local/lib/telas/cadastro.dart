@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:login_local/telas/principal.dart';
 
 class TelaCadastro extends StatefulWidget {
   const TelaCadastro({super.key});
@@ -72,9 +73,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
                 border: OutlineInputBorder(),
               ),
             ),
-
             const SizedBox(height: 15),
-
             TextField(
               controller: emailController,
               decoration: const InputDecoration(
@@ -82,9 +81,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
                 border: OutlineInputBorder(),
               ),
             ),
-
             const SizedBox(height: 15),
-
             TextField(
               controller: senhaController,
               obscureText: true,
@@ -93,9 +90,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
                 border: OutlineInputBorder(),
               ),
             ),
-
             const SizedBox(height: 20),
-
             ElevatedButton(
               onPressed: () async {
                 String nome = nomeController.text.trim();
@@ -119,20 +114,17 @@ class _TelaCadastroState extends State<TelaCadastro> {
                   );
 
                   await credencial.user?.updateDisplayName(nome);
-
                   await credencial.user?.reload();
-
-                  final usuario = FirebaseAuth.instance.currentUser;
-
-                  print(usuario?.displayName);
 
                   if (!mounted) return;
 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Conta criada com sucesso!'),
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TelaPrincipal(),
                     ),
                   );
+
                 } on FirebaseAuthException catch (e) {
                   String mensagem = '';
 
@@ -140,15 +132,12 @@ class _TelaCadastroState extends State<TelaCadastro> {
                     case 'email-already-in-use':
                       mensagem = 'Este e-mail já está cadastrado!';
                       break;
-
                     case 'invalid-email':
                       mensagem = 'E-mail inválido!';
                       break;
-
                     case 'weak-password':
                       mensagem = 'A senha é muito fraca!';
                       break;
-
                     default:
                       mensagem = 'Erro ao criar conta: ${e.message}';
                   }
@@ -158,6 +147,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(mensagem)),
                   );
+
                 } catch (e) {
                   if (!mounted) return;
 
