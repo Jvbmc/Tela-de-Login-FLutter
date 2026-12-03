@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -97,26 +98,40 @@ class _TelaCadastroState extends State<TelaCadastro> {
 
             ElevatedButton(
               onPressed: () async {
-                String nome = nomeController.text;
-                String email = emailController.text;
+                String nome = nomeController.text.trim();
+                String email = emailController.text.trim();
                 String senha = senhaController.text;
 
                 String resultado = validarCadastro(nome, email, senha);
 
                 if (resultado != 'Cadastro Realizado!') {
-                  ScaffoldMessenger.of(context)
-                      .showSnackBar(SnackBar(content: Text(resultado)));
-
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(resultado)),
+                  );
                   return;
                 }
+
                 try {
-                  await FirebaseAuth.instance.createUserWithEmailAndPassword(
+                  final credencial = await FirebaseAuth.instance
+                      .createUserWithEmailAndPassword(
                     email: email,
                     password: senha,
                   );
 
+                  await credencial.user?.updateDisplayName(nome);
+
+                  await credencial.user?.reload();
+
+                  final usuario = FirebaseAuth.instance.currentUser;
+
+                  print(usuario?.displayName);
+
+                  if (!mounted) return;
+
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Conta Criada com Sucesso')),
+                    const SnackBar(
+                      content: Text('Conta criada com sucesso!'),
+                    ),
                   );
                 } on FirebaseAuthException catch (e) {
                   String mensagem = '';
@@ -138,9 +153,14 @@ class _TelaCadastroState extends State<TelaCadastro> {
                       mensagem = 'Erro ao criar conta: ${e.message}';
                   }
 
-                  ScaffoldMessenger.of(context)
-                      .showSnackBar(SnackBar(content: Text(mensagem)));
+                  if (!mounted) return;
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(mensagem)),
+                  );
                 } catch (e) {
+                  if (!mounted) return;
+
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Erro ao criar conta: $e')),
                   );
