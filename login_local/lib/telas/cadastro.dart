@@ -140,6 +140,10 @@ class _TelaCadastroState extends State<TelaCadastro> {
 
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(mensagem)));
+                } catch (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Erro ao criar conta: $e')),
+                  );
                 }
               },
               child: const Text('Cadastrar'),
