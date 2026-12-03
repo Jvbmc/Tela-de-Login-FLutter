@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "908152521855",
+    "project_id": "tela-login-flutter",
+    "storage_bucket": "tela-login-flutter.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:908152521855:android:340cbe8ce7e3b4ef63eb4a",
+        "android_client_info": {
+          "package_name": "com.example.login_local"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBveR-ory-klN9VwmqtqrTPjSdMwpp-la8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
