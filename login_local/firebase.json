@@ -1,1 +1,30 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"tela-login-flutter","appId":"1:908152521855:android:340cbe8ce7e3b4ef63eb4a","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"tela-login-flutter","configurations":{"android":"1:908152521855:android:340cbe8ce7e3b4ef63eb4a","web":"1:908152521855:web:eb39441634189c9e63eb4a"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "tela-login-flutter",
+          "appId": "1:908152521855:android:340cbe8ce7e3b4ef63eb4a",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "tela-login-flutter",
+          "configurations": {
+            "android": "1:908152521855:android:340cbe8ce7e3b4ef63eb4a",
+            "web": "1:908152521855:web:eb39441634189c9e63eb4a"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
