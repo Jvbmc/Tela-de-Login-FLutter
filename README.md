@@ -1,5 +1,15 @@
-##  Teste o aplicativo
+#  Tela de Login Flutter
 
-Você pode testar o projeto diretamente pelo navegador, sem precisar instalar Flutter ou Android Studio.
+Projeto desenvolvido para aprender e praticar **Dart e Flutter**, com integração ao Firebase Authentication para cadastro e login de usuários.
 
-**[Acessar Login Flutter](https://tela-login-flutter.web.app)**
+##  Acesse o projeto
+
+- 🌐 [Versão Web](https://tela-login-flutter.web.app)
+- 📱 [Baixar APK](https://github.com/Jvbmc/Tela-de-Login-FLutter/releases/latest)
+
+##  Tecnologias
+
+- Flutter
+- Dart
+- Firebase Authentication
+- Firebase Hosting
