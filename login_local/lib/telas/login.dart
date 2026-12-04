@@ -79,7 +79,7 @@ class _TelaLoginState extends State<TelaLogin> {
               SizedBox(
                 width: MediaQuery.of(context).size.width * 0.8,
                 child: TextField(
-                  controller: emailController,
+                  controller: senhaController,
                   decoration: const InputDecoration(
                     labelText: 'Senha',
                     hintText: 'Digite sua senha',
