@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:login_local/telas/principal.dart';
@@ -51,7 +50,8 @@ class _TelaLoginState extends State<TelaLogin> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Login Local'),
+        title: const Text('Login'),
+        backgroundColor: const Color.fromARGB(255, 0, 170, 255),
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
@@ -64,24 +64,26 @@ class _TelaLoginState extends State<TelaLogin> {
               const Text('Faça o login'),
               const SizedBox(height: 20),
 
-              TextField(
-                controller: emailController,
-                decoration: const InputDecoration(
-                  labelText: 'E-mail',
-                  hintText: 'Digite seu e-mail',
-                  border: OutlineInputBorder(),
+              SizedBox(
+                width: MediaQuery.of(context).size.width * 0.8,
+                child: TextField(
+                  controller: emailController,
+                  decoration: const InputDecoration(
+                    labelText: 'E-mail',
+                    hintText: 'Digite seu e-mail',
+                  ),
                 ),
               ),
-
               const SizedBox(height: 15),
 
-              TextField(
-                controller: senhaController,
-                obscureText: true,
-                decoration: const InputDecoration(
-                  labelText: 'Senha',
-                  hintText: 'Digite sua senha',
-                  border: OutlineInputBorder(),
+              SizedBox(
+                width: MediaQuery.of(context).size.width * 0.8,
+                child: TextField(
+                  controller: emailController,
+                  decoration: const InputDecoration(
+                    labelText: 'Senha',
+                    hintText: 'Digite sua senha',
+                  ),
                 ),
               ),
 
@@ -95,9 +97,8 @@ class _TelaLoginState extends State<TelaLogin> {
                   String resultado = validarLogin(email, senha);
 
                   if (resultado != 'Login realizado!') {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(resultado)),
-                    );
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(resultado)));
                     return;
                   }
 
@@ -115,7 +116,6 @@ class _TelaLoginState extends State<TelaLogin> {
                         builder: (context) => const TelaPrincipal(),
                       ),
                     );
-
                   } on FirebaseAuthException catch (e) {
                     String mensagem = '';
 
@@ -133,7 +133,8 @@ class _TelaLoginState extends State<TelaLogin> {
                         mensagem = 'E-mail inválido!';
                         break;
                       case 'too-many-requests':
-                        mensagem = 'Muitas tentativas. Tente novamente mais tarde!';
+                        mensagem =
+                            'Muitas tentativas. Tente novamente mais tarde!';
                         break;
                       default:
                         mensagem = 'Erro ao realizar login: ${e.message}';
@@ -141,10 +142,8 @@ class _TelaLoginState extends State<TelaLogin> {
 
                     if (!mounted) return;
 
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(mensagem)),
-                    );
-
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(mensagem)));
                   } catch (e) {
                     if (!mounted) return;
 

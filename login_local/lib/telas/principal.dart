@@ -8,13 +8,15 @@ class TelaPrincipal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Menu Inicial')),
+      appBar: AppBar(title: const Text('Menu Inicial'),
+      backgroundColor: const Color.fromARGB(255, 0, 170, 255),),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               'Bem-vindo, ${FirebaseAuth.instance.currentUser?.displayName ?? "Usuário"}!',
+             
             ),
             ElevatedButton(
               onPressed: () async {

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:login_local/telas/principal.dart';
@@ -60,34 +59,47 @@ class _TelaCadastroState extends State<TelaCadastro> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Cadastro')),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
+      appBar: AppBar(
+        title: const Text('Cadastro'),
+        backgroundColor: const Color.fromARGB(255, 0, 170, 255),
+      ),
+      body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            TextField(
-              controller: nomeController,
-              decoration: const InputDecoration(
-                labelText: 'Nome',
-                border: OutlineInputBorder(),
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.8,
+              child: TextField(
+                controller: emailController,
+                decoration: const InputDecoration(
+                  labelText: 'Nome',
+                  hintText: 'Digite seu nome',
+                ),
               ),
             ),
             const SizedBox(height: 15),
-            TextField(
-              controller: emailController,
-              decoration: const InputDecoration(
-                labelText: 'E-mail',
-                border: OutlineInputBorder(),
+
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.8,
+              child: TextField(
+                controller: emailController,
+                decoration: const InputDecoration(
+                  labelText: 'E-mail',
+                  hintText: 'Digite seu e-mail',
+                ),
               ),
             ),
+
             const SizedBox(height: 15),
-            TextField(
-              controller: senhaController,
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Senha',
-                border: OutlineInputBorder(),
+
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.8,
+              child: TextField(
+                controller: emailController,
+                decoration: const InputDecoration(
+                  labelText: 'Senha',
+                  hintText: 'Digite sua senha',
+                ),
               ),
             ),
             const SizedBox(height: 20),
@@ -100,18 +112,17 @@ class _TelaCadastroState extends State<TelaCadastro> {
                 String resultado = validarCadastro(nome, email, senha);
 
                 if (resultado != 'Cadastro Realizado!') {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(resultado)),
-                  );
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text(resultado)));
                   return;
                 }
 
                 try {
                   final credencial = await FirebaseAuth.instance
                       .createUserWithEmailAndPassword(
-                    email: email,
-                    password: senha,
-                  );
+                        email: email,
+                        password: senha,
+                      );
 
                   await credencial.user?.updateDisplayName(nome);
                   await credencial.user?.reload();
@@ -124,7 +135,6 @@ class _TelaCadastroState extends State<TelaCadastro> {
                       builder: (context) => const TelaPrincipal(),
                     ),
                   );
-
                 } on FirebaseAuthException catch (e) {
                   String mensagem = '';
 
@@ -144,10 +154,8 @@ class _TelaCadastroState extends State<TelaCadastro> {
 
                   if (!mounted) return;
 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(mensagem)),
-                  );
-
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text(mensagem)));
                 } catch (e) {
                   if (!mounted) return;
 

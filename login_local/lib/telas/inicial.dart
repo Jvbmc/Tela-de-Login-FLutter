@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'login.dart';
 import 'cadastro.dart';
 
+
 class TelaInicial extends StatelessWidget {
   const TelaInicial({super.key});
 
@@ -10,13 +11,14 @@ class TelaInicial extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Login'),
+        backgroundColor: const Color.fromARGB(255, 0, 170, 255),
+        title: const Text('Tela Inicial'),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Bem-vindo'),
+            Text('Bem-vindo', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 20),
 
             ElevatedButton(
@@ -34,6 +36,10 @@ class TelaInicial extends StatelessWidget {
             const SizedBox(height: 10),
 
             ElevatedButton(
+               style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.blue,
+              ),
               onPressed: () {
                 Navigator.push(
                   context,
