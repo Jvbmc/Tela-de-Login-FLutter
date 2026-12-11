@@ -80,6 +80,7 @@ class _TelaLoginState extends State<TelaLogin> {
                 width: MediaQuery.of(context).size.width * 0.8,
                 child: TextField(
                   controller: senhaController,
+                  obscureText: true,
                   decoration: const InputDecoration(
                     labelText: 'Senha',
                     hintText: 'Digite sua senha',
@@ -108,7 +109,7 @@ class _TelaLoginState extends State<TelaLogin> {
                       password: senha,
                     );
 
-                    if (!mounted) return;
+                    if (!context.mounted) return;
 
                     Navigator.pushReplacement(
                       context,
@@ -140,12 +141,12 @@ class _TelaLoginState extends State<TelaLogin> {
                         mensagem = 'Erro ao realizar login: ${e.message}';
                     }
 
-                    if (!mounted) return;
+                    if (!context.mounted) return;
 
                     ScaffoldMessenger.of(context)
                         .showSnackBar(SnackBar(content: Text(mensagem)));
                   } catch (e) {
-                    if (!mounted) return;
+                    if (!context.mounted) return;
 
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('Erro inesperado: $e')),

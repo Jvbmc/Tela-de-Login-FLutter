@@ -96,6 +96,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
               width: MediaQuery.of(context).size.width * 0.8,
               child: TextField(
                 controller: senhaController,
+                obscureText: true,
                 decoration: const InputDecoration(
                   labelText: 'Senha',
                   hintText: 'Digite sua senha',
@@ -127,7 +128,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
                   await credencial.user?.updateDisplayName(nome);
                   await credencial.user?.reload();
 
-                  if (!mounted) return;
+                  if (!context.mounted) return;
 
                   Navigator.pushReplacement(
                     context,
@@ -152,12 +153,12 @@ class _TelaCadastroState extends State<TelaCadastro> {
                       mensagem = 'Erro ao criar conta: ${e.message}';
                   }
 
-                  if (!mounted) return;
+                  if (!context.mounted) return;
 
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(mensagem)));
                 } catch (e) {
-                  if (!mounted) return;
+                  if (!context.mounted) return;
 
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Erro ao criar conta: $e')),
